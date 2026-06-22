@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery By Jirsak — อบด้วยหัวใจ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #f2a7b0;
+    --rose-light: #fce8eb;
+    --rose-dark: #c4687a;
+    --blush: #fdf0f2;
+    --cream: #fffaf8;
+    --brown: #5c3d2e;
+    --brown-light: #9b6b52;
+    --gold: #d4a04a;
+    --text: #3b2a2a;
+    --text-muted: #8a6a6a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(255,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242,167,176,0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--rose-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose-dark); }
+
+  .nav-cta {
+    background: var(--rose-dark);
+    color: #fff !important;
+    padding: 8px 22px;
+    border-radius: 100px;
+  }
+
+  .nav-cta:hover { background: var(--brown) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,167,176,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-text { max-width: 540px; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1;
+    color: var(--brown);
+    margin-bottom: 20px;
+  }
+
+  .hero-title em {
+    color: var(--rose-dark);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--rose-dark);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brown-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--brown); }
+
+  .btn-ghost svg { width: 20px; height: 20px; }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Decorative cupcake illustrations using CSS */
+  .cupcake-stack {
+    display: grid;
+    grid-template-columns: repeat(2, 160px);
+    grid-template-rows: repeat(2, 160px);
+    gap: 20px;
+    position: relative;
+  }
+
+  .cake-card {
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    box-shadow: 0 8px 32px rgba(90,40,40,0.10);
+  }
+
+  .cake-card:nth-child(1) { background: #fce8eb; border-radius: 20px 50px 20px 50px; }
+  .cake-card:nth-child(2) { background: #fef4d0; border-radius: 50px 20px 50px 20px; margin-top: 20px; }
+  .cake-card:nth-child(3) { background: #e8f4e8; border-radius: 50px 20px 50px 20px; margin-top: -20px; }
+  .cake-card:nth-child(4) { background: #e8eaf8; border-radius: 20px 50px 20px 50px; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -16px;
+    left: -16px;
+    background: var(--gold);
+    color: var(--cream);
+    border-radius: 50%;
+    width: 90px; height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 20px rgba(212,160,74,0.4);
+  }
+
+  .hero-badge strong { font-size: 22px; font-weight: 600; display: block; }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--rose-dark);
+    padding: 24px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    color: #fff;
+  }
+
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  .stat-item .label {
+    font-size: 12px;
+    opacity: 0.78;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SECTION */
+  section { padding: 90px 5%; }
+
+  .section-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    text-align: center;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* MENU GRID */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(242,167,176,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(90,40,40,0.12);
+  }
+
+  .menu-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    position: relative;
+  }
+
+  .menu-img.pink { background: #fce8eb; }
+  .menu-img.yellow { background: #fef4d0; }
+  .menu-img.green { background: #e8f4e8; }
+  .menu-img.lavender { background: #ede8f8; }
+  .menu-img.peach { background: #fdeadc; }
+  .menu-img.mint { background: #e0f4ef; }
+
+  .menu-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--rose-dark);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .menu-badge.new { background: var(--gold); }
+
+  .menu-body { padding: 20px; }
+
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .menu-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--rose-dark);
+  }
+
+  .menu-price span {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .add-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rose-dark);
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    line-height: 1;
+  }
+
+  .add-btn:hover { background: var(--brown); }
+  .add-btn:active { transform: scale(0.94); }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--blush);
+    border-radius: 40px;
+    margin: 0 3%;
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text .section-eyebrow,
+  .about-text .section-title { text-align: left; }
+
+  .about-text .section-title { margin-bottom: 20px; }
+
+  .about-body {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .feat-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--rose-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .feat-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 2px;
+  }
+
+  .feat-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-img-card {
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    box-shadow: 0 4px 20px rgba(90,40,40,0.08);
+  }
+
+  .about-img-card:nth-child(1) { background: #fce8eb; height: 180px; }
+  .about-img-card:nth-child(2) { background: #fef4d0; height: 140px; margin-top: 40px; }
+  .about-img-card:nth-child(3) { background: #e8eaf8; height: 140px; }
+  .about-img-card:nth-child(4) { background: #e8f4e8; height: 180px; margin-top: -40px; }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--cream); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: #fff;
+    border: 1px solid rgba(242,167,176,0.2);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; }
+
+  .review-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .reviewer-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown);
+  }
+
+  .reviewer-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ORDER CTA */
+  .order-cta {
+    background: var(--brown);
+    color: #fff;
+    text-align: center;
+    border-radius: 40px;
+    margin: 0 3% 80px;
+    padding: 80px 5%;
+  }
+
+  .order-cta .section-eyebrow { color: var(--gold); }
+
+  .order-cta .section-title { color: #fff; }
+
+  .order-cta .section-sub { color: rgba(255,255,255,0.65); }
+
+  .order-cta .btn-primary {
+    background: var(--rose);
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 16px 44px;
+  }
+
+  .order-cta .btn-primary:hover { background: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: #2a1a1a;
+    color: rgba(255,255,255,0.5);
+    padding: 48px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--rose);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--rose); }
+
+  .footer-copy { font-size: 12px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 5% 60px; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin-top: 48px; }
+    .cupcake-stack { grid-template-columns: repeat(2, 120px); grid-template-rows: repeat(2, 120px); }
+    .about-section { grid-template-columns: 1fr; margin: 0 2%; padding: 48px 6%; gap: 40px; }
+    .stats-bar { gap: 40px; }
+    nav { padding: 0 4%; }
+    .nav-links { gap: 20px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ANIMATION */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .cupcake-stack { animation: float 5s ease-in-out infinite; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text { animation: fadeUp 0.7s ease both; }
+  .hero-visual { animation: fadeUp 0.7s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bakery <span>By Jirsak</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#about">เรื่องของเรา</a></li>
+    <li><a href="#reviews">รีวิว</a></li>
+    <li><a href="#order" class="nav-cta">สั่งเลย</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">✦ อบสด • ส่งทุกวัน • ไม่ใส่สารกันบูด</p>
+    <h1 class="hero-title">อบด้วยใจ<br><em>เสิร์ฟด้วยรัก</em></h1>
+    <p class="hero-sub">เบเกอรี่โฮมเมดสูตรลับ ทำจากวัตถุดิบคุณภาพสูง คัดสรรมาอย่างดี ทุกชิ้นคือความใส่ใจที่เราส่งถึงคุณ</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">ดูเมนูทั้งหมด</a>
+      <a href="#order" class="btn-ghost">
+        สั่งตัดต่อพิเศษ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4 4 4-4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="cupcake-stack">
+      <div class="cake-card pink">🧁</div>
+      <div class="cake-card yellow">🍰</div>
+      <div class="cake-card green">🍓</div>
+      <div class="cake-card lavender">🎂</div>
+    </div>
+    <div class="hero-badge">
+      <strong>5★</strong>
+      รีวิว<br>ดีที่สุด
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">2,400+</div><div class="label">ลูกค้าประจำ</div></div>
+  <div class="stat-item"><div class="num">8 ปี</div><div class="label">ประสบการณ์</div></div>
+  <div class="stat-item"><div class="num">30+</div><div class="label">เมนูให้เลือก</div></div>
+  <div class="stat-item"><div class="num">100%</div><div class="label">วัตถุดิบธรรมชาติ</div></div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <p class="section-eyebrow">✦ เมนูแนะนำ</p>
+  <h2 class="section-title">ขนมอบที่คุณต้องลอง</h2>
+  <p class="section-sub">คัดสรรสูตรพิเศษ อบสดใหม่ทุกเช้า เนื้อนุ่ม หอม อร่อย ส่งตรงถึงบ้านคุณ</p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img pink">🧁<span class="menu-badge">ขายดี</span></div>
+      <div class="menu-body">
+        <div class="menu-name">Strawberry Dream Cupcake</div>
+        <div class="menu-desc">คัพเค้กสตรอว์เบอรี่ สีชมพูหวาน ไส้ครีมสดนุ่มละมุน</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿85 <span>/ ชิ้น</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img yellow">🍰<span class="menu-badge new">ใหม่</span></div>
+      <div class="menu-body">
+        <div class="menu-name">Lemon Butter Cake</div>
+        <div class="menu-desc">เค้กมะนาวเนื้อช촉촉 กลิ่นหอมสดชื่น เคลือบไอซิ่งเลมอน</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿120 <span>/ ชิ้น</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img lavender">🎂</div>
+      <div class="menu-body">
+        <div class="menu-name">Black Forest Cake</div>
+        <div class="menu-desc">เค้กช็อกโกแลตชั้น วิปครีมสด เชอร์รี่แก้ว คลาสสิกไม่เคยเบื่อ</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿380 <span>/ ปอนด์</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img peach">🥐<span class="menu-badge">ยอดนิยม</span></div>
+      <div class="menu-body">
+        <div class="menu-name">Croissant Aux Amandes</div>
+        <div class="menu-desc">ครัวซองต์เนยฝรั่งเศส กรอบนอกนุ่มใน ไส้อัลมอนด์</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿65 <span>/ ชิ้น</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img mint">🍓</div>
+      <div class="menu-body">
+        <div class="menu-name">Strawberry Tart</div>
+        <div class="menu-desc">ทาร์ตสตรอว์เบอรี่สด ไส้คัสตาร์ดวานิลลา เปลือกกรอบบาง</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿95 <span>/ ชิ้น</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img pink">🍩<span class="menu-badge new">ใหม่</span></div>
+      <div class="menu-body">
+        <div class="menu-name">Rose Donut Box</div>
+        <div class="menu-desc">โดนัทกลิ่นกุหลาบ ราดไอซิ่งสีพาสเทล เซ็ต 6 ชิ้น</div>
+        <div class="menu-footer">
+          <div class="menu-price">฿290 <span>/ เซ็ต</span></div>
+          <button class="add-btn" onclick="this.textContent='✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='+';this.style.background=''},1500)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 40px 0 90px;">
+  <div class="about-section">
+    <div class="about-text">
+      <p class="section-eyebrow">✦ เรื่องของเรา</p>
+      <h2 class="section-title">ทำด้วยใจ<br>ส่งถึงทุกโต๊ะ</h2>
+      <p class="about-body">เราเริ่มต้นจากครัวเล็กๆ ด้วยความรักในการอบขนม สูตรทุกอย่างพัฒนาและทดสอบมาอย่างพิถีพิถัน ใช้เนยจริง ไข่ไก่จากฟาร์ม และแป้งนำเข้าคุณภาพสูง เพราะเราเชื่อว่าวัตถุดิบที่ดีสร้างความอร่อยที่แท้จริง</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="feat-icon">🌿</div>
+          <div class="feat-text">
+            <strong>วัตถุดิบธรรมชาติ 100%</strong>
+            <p>ไม่ใส่สีสังเคราะห์ ไม่ใส่สารกันบูด ปลอดภัยสำหรับทุกคน</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🕐</div>
+          <div class="feat-text">
+            <strong>อบสดทุกเช้า</strong>
+            <p>ผลิตรายวัน พร้อมส่งก่อน 9 โมง ถึงมือคุณยังอุ่นอยู่</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🎁</div>
+          <div class="feat-text">
+            <strong>รับทำเค้กออร์เดอร์</strong>
+            <p>ตัดต่อพิเศษ จัดกล่องสวย สำหรับวันเกิดและทุกโอกาสสำคัญ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-img-card">🧁</div>
+      <div class="about-img-card">🍰</div>
+      <div class="about-img-card">🥐</div>
+      <div class="about-img-card">🎂</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="testimonials-bg">
+  <p class="section-eyebrow">✦ ลูกค้าพูดว่า</p>
+  <h2 class="section-title">รีวิวจากใจจริง</h2>
+  <p class="section-sub">กว่า 2,400 ครอบครัวไว้วางใจเรา ขอบคุณทุกความรักที่ส่งมา 🩷</p>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"คัพเค้กอร่อยมากๆ ครีมไม่หวานเกิน เนื้อเค้กนุ่มมาก สั่งซ้ำทุกอาทิตย์เลยค่ะ"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">คุณ นภาพร ส.</div>
+          <div class="reviewer-date">2 สัปดาห์ที่แล้ว</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"สั่งเค้กวันเกิดให้ลูก น่ารักมาก ตกแต่งสวย รสชาติดีเกินคาด ราคาก็โอเคมากครับ"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👨</div>
+        <div>
+          <div class="reviewer-name">คุณ ธนาวุฒิ ก.</div>
+          <div class="reviewer-date">1 เดือนที่แล้ว</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"ครัวซองต์กรอบมากๆ กลิ่นเนยหอมจริงๆ ส่งเร็ว แพ็คดี อยากให้เพิ่มสาขาใกล้บ้านหน่อยนะคะ"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">คุณ มาลี ว.</div>
+          <div class="reviewer-date">3 สัปดาห์ที่แล้ว</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section id="order" style="padding: 60px 0 40px;">
+  <div class="order-cta">
+    <p class="section-eyebrow">✦ สั่งได้เลยวันนี้</p>
+    <h2 class="section-title">ส่งตรงถึงบ้านคุณ</h2>
+    <p class="section-sub">รับออร์เดอร์ล่วงหน้า 1 วัน • จัดส่งในพื้นที่ระยอง • แพ็คสวยพร้อมเซอร์ไพรส์</p>
+    <a href="https://line.me" class="btn-primary">📲 สั่งผ่าน LINE</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bakery By Jirsak</div>
+  <ul class="footer-links">
+    <li><a href="#">หน้าแรก</a></li>
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#about">เรื่องของเรา</a></li>
+    <li><a href="#order">ติดต่อ</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Bakery By Jirsak — อบด้วยหัวใจ</div>
+</footer>
+
+</body>
+</html>
